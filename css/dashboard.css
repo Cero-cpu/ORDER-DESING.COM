@@ -992,7 +992,7 @@ tbody tr:last-child td {
 /* ── Bottom Row ── */
 .dash-bottom-row {
     display: grid;
-    grid-template-columns: 1.6fr 1fr;
+    grid-template-columns: 1fr;
     gap: 20px;
 }
 
@@ -1819,31 +1819,107 @@ tbody tr:last-child td {
 }
 
 /* ═══════════════════════════════════════════
-   RESPONSIVE
+   RESPONSIVE — Ultra Adaptable
    ═══════════════════════════════════════════ */
-@media (max-width: 1200px) {
-    .rpt-kpi-row { grid-template-columns: repeat(2, 1fr); }
-    .skel-row { grid-template-columns: repeat(2, 1fr); }
+.mobile-toggle { display: none; }
+.sidebar-overlay { display: none; }
+
+@media (max-width: 1024px) {
+    .sidebar {
+        position: fixed;
+        left: -280px;
+        top: 0;
+        bottom: 0;
+        z-index: 1000;
+        transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 10px 0 30px rgba(0,0,0,0.1);
+    }
+    .sidebar.active { left: 0; }
+    
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.4);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        z-index: 999;
+        display: none;
+        animation: fadeIn 0.2s ease-out;
+    }
+    .sidebar-overlay.active { display: block; }
+    
+    .mobile-toggle { display: flex !important; margin-right: 12px; }
+    .content-header h1 { font-size: 1.15rem; }
+    
     .dash-kpi-row { grid-template-columns: repeat(2, 1fr); }
-    .dash-bottom-row { grid-template-columns: 1fr; }
+    .skel-row { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 768px) {
-    .sidebar { width: 220px; min-width: 220px; padding: 20px 10px; }
-    .page-container { padding: 20px; }
-    .content-header { padding: 16px 20px; }
-    .search-bar { width: 200px; }
-    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .page-container { padding: 20px 16px; }
+    .content-header { padding: 12px 16px; }
+    
+    .search-bar { 
+        width: 40px; 
+        padding: 0; 
+        background: transparent; 
+        border: none; 
+        justify-content: center;
+    }
+    .search-bar input { display: none; }
+    .search-bar:focus-within {
+        position: absolute;
+        left: 16px;
+        right: 100px;
+        width: auto;
+        background: var(--white);
+        padding: 9px 16px;
+        border: 1px solid var(--primary);
+        z-index: 60;
+    }
+    .search-bar:focus-within input { display: block; }
+
+    .stats-grid { grid-template-columns: 1fr; }
     .rpt-kpi-row { grid-template-columns: 1fr; }
     .rpt-charts-row { grid-template-columns: 1fr; }
-    .rpt-donut-container { flex-direction: column; }
-    .rpt-bar-chart { height: 180px; }
-    .skel-row { grid-template-columns: 1fr; }
-    .skel-block.tall { grid-column: span 1; }
-    .settings-grid { grid-template-columns: 1fr; }
+    .rpt-donut-container { flex-direction: column; align-items: center; }
+    .rpt-bar-chart { height: 160px; }
+    
     .dash-kpi-row { grid-template-columns: 1fr; }
     .dash-mid-row { grid-template-columns: 1fr; }
-    .dash-bottom-row { grid-template-columns: 1fr; }
-    .dash-hero { flex-direction: column; gap: 16px; text-align: center; }
-    .dash-hero-actions { justify-content: center; }
+    .dash-hero { 
+        padding: 24px;
+        flex-direction: column; 
+        text-align: center; 
+        gap: 20px;
+    }
+    .dash-hero-actions { 
+        width: 100%;
+        flex-direction: column;
+    }
+    .dash-hero-actions button { width: 100%; justify-content: center; }
+
+    .catalog-header-banner {
+        flex-direction: column;
+        text-align: center;
+        gap: 24px;
+    }
+    .catalog-stats { width: 100%; flex-direction: column; gap: 12px; }
+    .stat-box { width: 100%; }
+
+    .settings-header-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-card { width: 95%; margin: 10px; }
+    .modal-body { padding: 20px; }
+    .modal-footer { flex-direction: column; }
+    .modal-footer button { width: 100%; }
+    
+    .rpt-kpi { flex-direction: column; text-align: center; align-items: center; padding: 20px; }
+    .rpt-kpi-trend { position: absolute; top: 10px; right: 10px; }
 }

@@ -235,10 +235,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="card-header"><h2><span class="material-symbols-rounded" style="font-size:1.1rem;color:var(--primary);vertical-align:middle;">receipt_long</span> Pedidos Recientes</h2><button class="btn-text" id="view-all-orders">Ver todos →</button></div>
                     <div class="table-wrapper"><table><thead><tr><th>ID</th><th>Cliente</th><th>Servicio</th><th>Fecha</th><th>Estado</th><th>Total</th><th></th></tr></thead><tbody id="recent-orders-table"></tbody></table></div>
                 </div>
-                <div class="dash-card">
-                    <div class="card-header"><h2><span class="material-symbols-rounded" style="font-size:1.1rem;color:var(--accent-500);vertical-align:middle;">star</span> Servicios Top</h2></div>
-                    <div class="dash-top-services">${topServices.length === 0 ? '<p class="dash-empty">Sin datos</p>' : topServices.map((s, i) => `<div class="top-svc-item" style="--svc-delay:${i}"><div class="top-svc-rank">${i + 1}</div><div class="top-svc-info"><span class="top-svc-name">${s[0]}</span><div class="top-svc-bar-track"><div class="top-svc-bar-fill" style="--svc-w:${(s[1] / maxSvc) * 100}%"></div></div></div><span class="top-svc-count">${s[1]} pedidos</span></div>`).join('')}</div>
-                </div>
             </div>
         </div>`;
 
@@ -1446,5 +1442,28 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     renderDashboard();
+
+    // ── MOBILE MENU LOGIC ──
+    const menuToggle = document.getElementById('menu-toggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+
+    if (menuToggle && sidebar && sidebarOverlay) {
+        const toggleMenu = () => {
+            sidebar.classList.toggle('active');
+            sidebarOverlay.classList.toggle('active');
+            document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
+        };
+
+        menuToggle.addEventListener('click', toggleMenu);
+        sidebarOverlay.addEventListener('click', toggleMenu);
+
+        // Close menu when clicking a nav item on mobile
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                if (window.innerWidth <= 1024) toggleMenu();
+            });
+        });
+    }
 });
 
